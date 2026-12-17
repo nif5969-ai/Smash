@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmashCraft 3D — Premium Burger Yetkazib Berish</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Smash<span>Craft</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#menu">Burgerlar menyusi</a>
+        <a href="#ar-view">AR 3D ko'rish</a>
+        <a href="#contact">Bog'lanish</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn">Savatcha (<span id="cartCount">0</span>)</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">30 daqiqada issiq yetkazib berish</span>
+        <h1>Haqiqiy Ta'mni <span>3D va AR</span> da His Qiling</h1>
+        <p>Yangi tayyorlangan shirali burgerlarni buyurtma qilishdan oldin stolingiz ustida 3D formatda ko'rib chiqing.</p>
+        <div class="hero-btns">
+          <a href="#menu" class="btn btn-primary">Menyuni ko'rish</a>
+          <a href="#ar-view" class="btn btn-outline">AR 3D sinab ko'rish</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow-circle"></div>
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Double Smash Burger" class="floating-burger" />
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Burgerlar Menyusi</h2>
+        <p>Har bir burger 100% halol mol go'shti va yangi pishirilgan brioche bulochkadan tayyorlanadi</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-category="all">Barchasi</button>
+        <button class="filter-btn" data-category="classic">Klassik</button>
+        <button class="filter-btn" data-category="spicy">Achchiq</button>
+        <button class="filter-btn" data-category="double">Double</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section id="ar-view" class="ar-section">
+    <div class="container ar-grid">
+      <div class="ar-info">
+        <span class="badge">Augmented Reality (AR)</span>
+        <h2>Buyurtmadan Oldin 3D da Ko'ring</h2>
+        <p>Telefon kamerasi orqali burgerni o'z stolingiz ustiga joylashtiring, hajmi va tarkibini har tomondan aylantirib ko'ring.</p>
+        <ul class="ar-features">
+          <li>360 darajada aylantirish va yaqinlashtirish</li>
+          <li>Real o'lchamdagi AR proyeksiya (iOS va Android)</li>
+          <li>Tarkibiy qismlarni vizual baholash</li>
+        </ul>
+      </div>
+      <div class="ar-viewer-box">
+        <model-viewer
+          id="burgerModel"
+          src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+          alt="3D Burger Modeli"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1"
+          class="model-canvas">
+          <button slot="ar-button" class="ar-launch-btn">Stolda AR ko'rish</button>
+        </model-viewer>
+        <p class="ar-hint">* src atributiga o'zingizning .glb burger modelingiz havolasini qo'ying</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Biz Bilan Bog'lanish</h2>
+        <p>Savollaringiz bormi yoki maxsus tadbir uchun buyurtma bermoqchimisiz? Bizga yozing!</p>
+        <div class="info-item">Manzil: Toshkent sh., Amir Temur shoh ko'chasi, 45-uy</div>
+        <div class="info-item">Telefon: +998 (90) 123-45-67</div>
+        <div class="info-item">Ish vaqti: Har kuni 10:00 — 02:00</div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="userName" placeholder="Ismingiz" required />
+        <input type="tel" id="userPhone" placeholder="Telefon raqamingiz (+998...)" required />
+        <textarea id="userMessage" rows="4" placeholder="Xabaringiz yoki manzilingiz..." required></textarea>
+        <button type="submit" class="btn btn-primary">Xabar yuborish</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3>Sizning Savatchangiz</h3>
+        <button id="closeCartBtn">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>Jami:</span>
+          <strong id="cartTotal">0 so'm</strong>
+        </div>
+        <button class="btn btn-primary full-width" id="checkoutBtn">Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 SmashCraft 3D Burgers. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
